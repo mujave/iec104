@@ -2,6 +2,8 @@ package com.github.mujave.iec104.core.parser.frame;
 
 import cn.hutool.core.date.DatePattern;
 import cn.hutool.core.date.DateUtil;
+import cn.hutool.core.util.ArrayUtil;
+import cn.hutool.core.util.ByteUtil;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.NoArgsConstructor;
@@ -53,9 +55,18 @@ public class InfoElement<T> implements Frame {
     public Date getDate() {
         return date;
     }
+ 
 
     public void setDate(Date date) {
         this.date = date;
+    }
+
+    public Short getQds() {
+        return qds;
+    }
+
+    public void setQds(Short qds) {
+        this.qds = qds;
     }
 
     @Override
@@ -73,4 +84,33 @@ public class InfoElement<T> implements Frame {
         }
         return res.toString();
     }
+
+    @Override
+    public byte[] encode() {
+        if (value instanceof Frame) {
+            return ((Frame) value).encode();
+        }
+        if (date != null) {
+            return Cp56Time2a.of(date).encode();
+        }
+        throw new UnsupportedOperationException("信息元素编码需通过 InfoElementCodec 按 TI 执行");
+    }
+
+    /**
+     * 获取地址字节
+     * @param address 地址
+     * @return 地址字节
+     */
+    public byte[] getAddressByte() {
+        return getAddressByte(3);
+    }
+
+    /** 按指定长度（1..4 字节）小端输出信息对象地址 */
+    public byte[] getAddressByte(int length) {
+        byte[] bytes = new byte[length];
+        for (int i = 0; i < length; i++) {
+            bytes[i] = (byte) ((address >> (8 * i)) & 0xff);
+        }
+        return bytes;
+    } 
 }

@@ -9,7 +9,8 @@
     <packaging>pom</packaging>
 
     <modules>
-        <module>iec104-core</module> 
+        <module>iec104-core</module>
+        <module>iec104-gui</module>
     </modules>
 
     <version>4.0.0</version>

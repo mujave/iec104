@@ -81,4 +81,9 @@ public class SinglePointRemoteControl implements Frame {
     public void setType(boolean type) {
         this.type = type;
     }
+
+    @Override
+    public byte[] encode() {
+        return new byte[]{(byte) ((type ? 0x80 : 0) | (statu & 0x01))};
+    }
 }

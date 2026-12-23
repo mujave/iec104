@@ -82,4 +82,9 @@ public enum Ti {
     public String getCodeHex() {
         return String.format("%02X", code);
     }
+
+    @Override
+    public String toString(){
+        return String.format("%s<%s>)", name(), name);
+    }
 }

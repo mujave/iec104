@@ -30,12 +30,23 @@ public class APDUParser implements Parser {
 
     /** APCI 解析器实例 */
     private APCIParser apciParser;
+    private final Iec104ProtocolConfig config;
 
     /**
-     * 构造函数，初始化 APCI 解析器
+     * 构造函数，使用默认字段长度配置（CoT 2 / CA 2 / IOA 3）
      */
     public APDUParser() {
-        this.apciParser = new APCIParser();
+        this(Iec104ProtocolConfig.DEFAULT);
+    }
+
+    /** 按指定字段长度配置构造解析器 */
+    public APDUParser(Iec104ProtocolConfig config) {
+        this.config = config == null ? Iec104ProtocolConfig.DEFAULT : config;
+        this.apciParser = new APCIParser(this.config);
+    }
+
+    public Iec104ProtocolConfig getConfig() {
+        return config;
     }
 
     /**

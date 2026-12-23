@@ -14,4 +14,11 @@ public interface Frame {
      */
     String console();
 
+
+    /**
+     * 编码报文帧
+     * @return
+     */
+    byte[] encode();
+
 }

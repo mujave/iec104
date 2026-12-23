@@ -32,4 +32,13 @@ public class SIec104Frame extends AIec104Frame {
     public String console() {
         return StrUtil.format("S帧 接收序列号:{}", receiveNo);
     }
+
+    @Override
+    public byte[] encode() {
+        return new byte[]{
+            0x68, 0x04, 0x01, 0x00,
+            (byte) ((receiveNo & 0xff) << 1),
+            (byte) ((receiveNo >> 7) & 0xff)
+        };
+    }
 }

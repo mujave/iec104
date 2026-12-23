@@ -48,4 +48,9 @@ public class RemoteDebug implements Frame {
     public String toString() {
         return console();
     }
+
+    @Override
+    public byte[] encode() {
+        return new byte[]{(byte) ((se ? 0x80 : 0) | (command & 0x03))};
+    }
 }
